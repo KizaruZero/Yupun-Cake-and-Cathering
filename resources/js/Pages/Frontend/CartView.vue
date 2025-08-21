@@ -235,203 +235,44 @@
                                     </option>
                                 </select>
                             </div> -->
-                            <div>
-                                <label
-                                    for="payment_method"
-                                    class="block text-sm font-medium text-gray-700 mb-2"
+                            <!-- Payment Method Info -->
+                            <div
+                                class="bg-blue-50 border border-blue-200 rounded-xl p-4"
+                            >
+                                <div class="flex items-center mb-2">
+                                    <svg
+                                        class="h-5 w-5 text-blue-500 mr-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                        ></path>
+                                    </svg>
+                                    <h4
+                                        class="text-sm font-medium text-blue-800"
+                                    >
+                                        Secure Payment with Midtrans
+                                    </h4>
+                                </div>
+                                <p class="text-sm text-blue-700 mb-2">
+                                    Your payment will be processed securely
+                                    through Midtrans. Available payment methods:
+                                </p>
+                                <div
+                                    class="grid grid-cols-2 gap-2 text-xs text-blue-600"
                                 >
-                                    Payment Method
-                                </label>
-                                <select
-                                    v-model="payment_method"
-                                    id="payment_method"
-                                    @change="showPaymentModal"
-                                    class="w-full px-4 py-2.5 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm"
-                                >
-                                    <option value="">
-                                        Select Payment Method
-                                    </option>
-                                    <option value="bank_transfer">
-                                        Bank Transfer
-                                    </option>
-                                    <option value="e_wallet">E-Wallet</option>
-                                    <option value="qris">QRIS</option>
-                                    <option value="cash_on_delivery">
-                                        Cash on Delivery
-                                    </option>
-                                </select>
-
-                                <!-- Payment Modal -->
-                                <Teleport to="body">
-                                    <Transition name="modal">
-                                        <div
-                                            v-if="isModalVisible"
-                                            class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-                                        >
-                                            <div
-                                                class="bg-white rounded-xl p-6 w-11/12 max-w-md max-h-[80vh] overflow-y-auto"
-                                            >
-                                                <div
-                                                    class="flex justify-between items-center mb-4"
-                                                >
-                                                    <h2
-                                                        class="text-xl font-bold"
-                                                    >
-                                                        {{ modalTitle }}
-                                                    </h2>
-                                                    <button
-                                                        @click="closeModal"
-                                                        class="text-gray-600 hover:text-gray-900"
-                                                    >
-                                                        ✕
-                                                    </button>
-                                                </div>
-
-                                                <!-- Bank Transfer Options -->
-                                                <div
-                                                    v-if="
-                                                        payment_method ===
-                                                        'bank_transfer'
-                                                    "
-                                                    class="space-y-4"
-                                                >
-                                                    <div
-                                                        v-for="bank in bankOptions"
-                                                        :key="bank.name"
-                                                        class="border rounded-lg p-4 hover:bg-gray-100 cursor-pointer"
-                                                        @click="
-                                                            selectBankMethod(
-                                                                bank
-                                                            )
-                                                        "
-                                                    >
-                                                        <div
-                                                            class="flex items-center"
-                                                        >
-                                                            <img
-                                                                :src="bank.logo"
-                                                                :alt="bank.name"
-                                                                class="w-12 h-12 mr-4"
-                                                            />
-                                                            <div>
-                                                                <h3
-                                                                    class="font-semibold"
-                                                                >
-                                                                    {{
-                                                                        bank.name
-                                                                    }}
-                                                                </h3>
-                                                                <p
-                                                                    class="text-sm text-gray-600"
-                                                                >
-                                                                    {{
-                                                                        bank.accountNumber
-                                                                    }}
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="mt-2 text-sm"
-                                                        >
-                                                            <p>
-                                                                {{
-                                                                    bank.instructions
-                                                                }}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <!-- E-Wallet Options -->
-                                                <div
-                                                    v-else-if="
-                                                        payment_method ===
-                                                        'e_wallet'
-                                                    "
-                                                    class="space-y-4"
-                                                >
-                                                    <div
-                                                        v-for="wallet in eWalletOptions"
-                                                        :key="wallet.name"
-                                                        class="border rounded-lg p-4 hover:bg-gray-100 cursor-pointer"
-                                                        @click="
-                                                            selectEWalletMethod(
-                                                                wallet
-                                                            )
-                                                        "
-                                                    >
-                                                        <div
-                                                            class="flex items-center"
-                                                        >
-                                                            <img
-                                                                :src="
-                                                                    wallet.logo
-                                                                "
-                                                                :alt="
-                                                                    wallet.name
-                                                                "
-                                                                class="w-12 h-12 mr-4"
-                                                            />
-                                                            <div class="">
-                                                                <h3
-                                                                    class="font-semibold"
-                                                                >
-                                                                    {{
-                                                                        wallet.name
-                                                                    }}
-                                                                </h3>
-                                                                <h3
-                                                                    class="font-semibold mx-2"
-                                                                >
-                                                                    {{
-                                                                        wallet.number
-                                                                    }}
-                                                                </h3>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <!-- QRIS Option -->
-                                                <div
-                                                    v-else-if="
-                                                        payment_method ===
-                                                        'qris'
-                                                    "
-                                                    class="text-center"
-                                                >
-                                                    <img
-                                                        :src="qrisImage"
-                                                        alt="QRIS Payment"
-                                                        class="mx-auto max-w-full h-auto rounded-lg"
-                                                    />
-                                                    <p
-                                                        class="mt-4 text-sm text-gray-600"
-                                                    >
-                                                        Scan this QRIS code to
-                                                        pay
-                                                    </p>
-                                                </div>
-
-                                                <!-- Cash on Delivery -->
-                                                <div
-                                                    v-else-if="
-                                                        payment_method ===
-                                                        'cash_on_delivery'
-                                                    "
-                                                    class="text-center"
-                                                >
-                                                    <p>
-                                                        Pay directly to the
-                                                        delivery person upon
-                                                        receiving your order.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </Transition>
-                                </Teleport>
+                                    <div>• Credit/Debit Cards</div>
+                                    <div>• Bank Transfer</div>
+                                    <div>• E-wallets (GoPay, OVO, DANA)</div>
+                                    <div>• Convenience Stores</div>
+                                </div>
                             </div>
+
                             <!-- Delivery Date -->
                             <div>
                                 <label
@@ -465,71 +306,6 @@
                                     placeholder="Masukkan kustomisasi pesanan yang Anda inginkan (Opsional)"
                                     class="w-full px-4 py-2.5 rounded-xl border border-orange-200 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm"
                                 ></textarea>
-                            </div>
-
-                            <!-- Payment Proof -->
-                            <div>
-                                <label
-                                    for="payment_proof"
-                                    class="block text-sm font-medium text-gray-700 mb-2"
-                                >
-                                    Payment Proof
-                                </label>
-                                <div class="relative">
-                                    <input
-                                        type="file"
-                                        id="payment_proof"
-                                        accept="image/*"
-                                        @change="handleFileUpload"
-                                        ref="fileInput"
-                                        class="hidden"
-                                        :class="{
-                                            'border-red-500':
-                                                errors.payment_proof,
-                                        }"
-                                    />
-                                    <button
-                                        @click="$refs.fileInput.click()"
-                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-dashed border-orange-200 hover:border-orange-400 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300 bg-white/50 backdrop-blur-sm text-gray-500 hover:text-orange-600"
-                                    >
-                                        Click to upload payment proof
-                                    </button>
-                                </div>
-
-                                <!-- Image Preview -->
-                                <div v-if="imagePreview" class="mt-4">
-                                    <div class="relative w-32 h-32">
-                                        <img
-                                            :src="imagePreview"
-                                            alt="Preview"
-                                            class="w-full h-full object-cover rounded-xl"
-                                        />
-                                        <button
-                                            @click="removeImage"
-                                            class="absolute -top-2 -right-2 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition-colors"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                class="h-4 w-4"
-                                                viewBox="0 0 20 20"
-                                                fill="currentColor"
-                                            >
-                                                <path
-                                                    fill-rule="evenodd"
-                                                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414z"
-                                                    clip-rule="evenodd"
-                                                />
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <p
-                                    v-if="errors.payment_proof"
-                                    class="mt-2 text-sm text-red-500"
-                                >
-                                    {{ errors.payment_proof }}
-                                </p>
                             </div>
                         </div>
                     </div>
@@ -570,53 +346,13 @@ import OrderHistory from "@/frontend-components/OrderHistory.vue";
 
 const cart = ref(null);
 const errors = ref({});
-const payment_method = ref("bank_transfer");
 const requested_delivery_date = ref(null);
-const custom_order = ref(""); // Add this line
-let payment_proof = ref(null);
-
-// Refs
-const fileInput = ref(null);
-const imagePreview = ref(null);
+const custom_order = ref("");
 
 const minDate = computed(() => {
     const today = new Date();
     return today.toISOString().split("T")[0];
 });
-
-const handleFileUpload = (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    // Validate file type
-    if (!file.type.includes("image/")) {
-        errors.payment_proof = "File harus berupa gambar";
-        fileInput.value.value = "";
-        return;
-    }
-
-    // Validate file size (2MB)
-    if (file.size > 2 * 1024 * 1024) {
-        errors.payment_proof = "Ukuran file maksimal 2MB";
-        fileInput.value.value = "";
-        return;
-    }
-
-    // Clear any previous errors
-    errors.payment_proof = null;
-
-    // Store file in data
-    payment_proof = file;
-
-    // Create preview
-    imagePreview.value = URL.createObjectURL(file);
-};
-
-const removeImage = () => {
-    payment_proof = null;
-    imagePreview.value = null;
-    fileInput.value.value = "";
-};
 
 const submitOrder = async () => {
     try {
@@ -631,68 +367,132 @@ const submitOrder = async () => {
         });
 
         if (result.isConfirmed) {
-            // Create cart items array
+            // Create cart items array with product names
             const rawCartItems = Object.values(cart.value).map((item) => ({
                 product_id: item.product_id,
                 quantity: item.quantity,
                 price: item.price,
+                name: item.name || `Product ${item.product_id}`,
             }));
 
-            const formData = new FormData();
+            // Prepare order data for Midtrans payment
+            const orderData = {
+                cart_items: rawCartItems,
+                requested_delivery_date: requested_delivery_date.value,
+                custom_order: custom_order.value || "",
+            };
 
-            if (payment_proof) {
-                formData.append("payment_proof", payment_proof);
-            }
-
-            formData.append(
-                "requested_delivery_date",
-                requested_delivery_date.value
-            );
-            formData.append("payment_method", payment_method.value);
-            formData.append("custom_order", custom_order.value); // Add this line
-
-            // Append each cart item individually to maintain array structure
-            rawCartItems.forEach((item, index) => {
-                formData.append(
-                    `cart_items[${index}][product_id]`,
-                    item.product_id
-                );
-                formData.append(
-                    `cart_items[${index}][quantity]`,
-                    item.quantity
-                );
-                formData.append(`cart_items[${index}][price]`, item.price);
-            });
-
-            const response = await axios.post("/api/orders", formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
+            // Show loading state
+            Swal.fire({
+                title: "Creating Payment...",
+                text: "Please wait while we prepare your payment",
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
                 },
             });
 
-            Swal.fire(
-                "Sukses",
-                "Pesanan Anda telah berhasil dibuat!",
-                "success"
-            );
+            // Create payment with Midtrans
+            const response = await axios.post("/api/payments", orderData, {
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+            });
 
-            fetchCart();
-            location.reload();
+            if (response.data.success) {
+                // Close loading dialog
+                Swal.close();
+
+                // Load Snap script and open payment
+                const script = document.createElement("script");
+                script.src = response.data.data.snap_url;
+                script.setAttribute(
+                    "data-client-key",
+                    response.data.data.client_key
+                );
+
+                script.onload = () => {
+                    // Open Snap payment popup
+                    window.snap.pay(response.data.data.snap_token, {
+                        onSuccess: (result) => {
+                            console.log("Payment success:", result);
+                            Swal.fire({
+                                title: "Payment Successful!",
+                                text: "Your payment has been processed successfully.",
+                                icon: "success",
+                                confirmButtonText: "View Order Status",
+                            }).then(() => {
+                                // Redirect to order status page
+                                window.location.href = `/payment-result?order_id=${response.data.data.order_id}&status=success`;
+                            });
+                        },
+                        onPending: (result) => {
+                            console.log("Payment pending:", result);
+                            Swal.fire({
+                                title: "Payment Pending",
+                                text: "Your payment is being processed. Please wait for confirmation.",
+                                icon: "info",
+                                confirmButtonText: "Check Status",
+                            }).then(() => {
+                                // Redirect to order status page
+                                window.location.href = `/payment-result?order_id=${response.data.data.order_id}&status=pending`;
+                            });
+                        },
+                        onError: (result) => {
+                            console.log("Payment error:", result);
+                            Swal.fire({
+                                title: "Payment Failed",
+                                text: "Your payment could not be processed. Please try again.",
+                                icon: "error",
+                                confirmButtonText: "Try Again",
+                            });
+                        },
+                        onClose: () => {
+                            console.log("Payment popup closed");
+                            // User closed the payment popup without completing
+                        },
+                    });
+                };
+
+                script.onerror = () => {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Failed to load payment system. Please try again.",
+                        icon: "error",
+                    });
+                };
+
+                document.head.appendChild(script);
+            } else {
+                throw new Error(
+                    response.data.message || "Failed to create payment"
+                );
+            }
         }
     } catch (error) {
         console.error("Error submitting order:", error);
+        Swal.close(); // Close any loading dialog
+
+        let errorMessage = "Failed to submit order";
 
         if (error.response && error.response.data) {
-            Swal.fire(
-                "Error",
-                `Failed to submit order: ${JSON.stringify(
-                    error.response.data.errors
-                )}`,
-                "error"
-            );
-        } else {
-            Swal.fire("Error", "Failed to submit order", "error");
+            if (error.response.data.errors) {
+                errorMessage = Object.values(error.response.data.errors)
+                    .flat()
+                    .join(", ");
+            } else if (error.response.data.message) {
+                errorMessage = error.response.data.message;
+            }
+        } else if (error.message) {
+            errorMessage = error.message;
         }
+
+        Swal.fire({
+            title: "Error",
+            text: errorMessage,
+            icon: "error",
+        });
     }
 };
 const fetchCart = async () => {
@@ -791,88 +591,6 @@ const formatCurrency = (value) => {
         style: "currency",
         currency: "IDR",
     }).format(value);
-};
-
-// Modal
-const isModalVisible = ref(false);
-import bcaLogo from "@/assets/bca.jpg";
-import briLogo from "@/assets/bri.jpg";
-import dana from "@/assets/dana.png";
-import ovo from "@/assets/ovo.jpg";
-import shopee from "@/assets/shopee.png";
-import qrisImage from "@/assets/qris.png";
-// Assets
-// Payment Options
-const bankOptions = [
-    {
-        name: "BCA",
-        logo: bcaLogo,
-        accountNumber: "1234567890",
-        instructions:
-            "Transfer to BCA account and include order number as reference",
-    },
-    {
-        name: "BRI",
-        logo: briLogo,
-        accountNumber: "0987654321",
-        instructions:
-            "Transfer to BRI account and include order number as reference",
-    },
-];
-
-const eWalletOptions = [
-    {
-        name: "Yupun Dana",
-        logo: dana,
-        number: "081234567890",
-    },
-    {
-        name: "Yupun Shopee Pay",
-        logo: shopee,
-        number: "081234567890",
-    },
-    {
-        name: "Yupun OVO",
-        logo: ovo,
-        number: "081234567890",
-    },
-];
-
-// Computed
-const modalTitle = computed(() => {
-    const titles = {
-        bank_transfer: "Bank Transfer Options",
-        e_wallet: "E-Wallet Options",
-        qris: "QRIS Payment",
-        cash_on_delivery: "Cash on Delivery",
-    };
-    return titles[payment_method.value] || "Payment Method";
-});
-
-// Methods
-const showPaymentModal = () => {
-    if (payment_method.value) {
-        isModalVisible.value = true;
-    }
-};
-
-const closeModal = () => {
-    isModalVisible.value = false;
-};
-
-// Selection Handlers
-const selectBankMethod = (bank) => {
-    // Handle bank method selection
-    console.log("Selected Bank:", bank);
-    // You can emit an event or call a method to process the selection
-    closeModal();
-};
-
-const selectEWalletMethod = (wallet) => {
-    // Handle e-wallet method selection
-    console.log("Selected E-Wallet:", wallet);
-    // You can emit an event or call a method to process the selection
-    closeModal();
 };
 
 onMounted(() => {

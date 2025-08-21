@@ -12,5 +12,10 @@ Route::get('/product/{id}', [FrontendController::class, 'productDetail'])->name(
 Route::get('/cart', [FrontendController::class, 'cart'])->name('cart');
 Route::get('/menu', [FrontendController::class, 'menu'])->name('experiment');
 
+// Payment result page
+Route::get('/payment-result', function () {
+    return Inertia::render('Payment/PaymentResult');
+})->name('payment.result');
+
 
 

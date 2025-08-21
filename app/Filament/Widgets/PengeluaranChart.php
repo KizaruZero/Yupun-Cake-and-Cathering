@@ -52,7 +52,6 @@ class PengeluaranChart extends LineChartWidget
                 break;
         }
 
-        // Query for pemasukan data using valid startDate and endDate
         $data = Trend::query(Pengeluaran::query())
             ->between($startDate, $endDate)  // Use Carbon instances
             ->dateColumn('tanggal_pengeluaran') // Specify 'tanggal_transaksi' as the date column to be used

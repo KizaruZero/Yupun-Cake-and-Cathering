@@ -17,37 +17,34 @@ class OrderController extends Controller
             return inertia('Auth/Login', [
             ]);
         }
-        // Validasi input dari form
         $request->validate([
             'payment_method' => 'required|string',
             'requested_delivery_date' => 'required|date|after_or_equal:today',
             'custom_order' => 'nullable|string',
             'payment_proof' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'cart_items' => 'required|array', // Mengandung array item keranjang
+            'cart_items' => 'required|array',
             'cart_items.*.product_id' => 'required|exists:products,id',
             'cart_items.*.quantity' => 'required|integer|min:1',
             'cart_items.*.price' => 'required|numeric|min:0',
         ]);
 
 
-        // Hitung total harga
         $total_price = collect($request->cart_items)->sum(function ($item) {
             return $item['price'] * $item['quantity'];
         });
 
         // Buat order baru
         $order = Orders::create([
-            'user_id' => $user->id, // Mengambil id user yang sedang login
+            'user_id' => $user->id,
             'payment_method' => $request->payment_method,
             'custom_order' => $request->custom_order,
-            'status' => 'new', // Misal order pertama kali di-pending
+            'status' => 'new',
             'total_price' => $total_price,
             'order_date' => now(),
             'requested_delivery_date' => $request->requested_delivery_date,
             'payment_proof' => $request->file('payment_proof')->store('payment_proofs', 'public'),
         ]);
 
-        // Masukkan tiap item ke dalam OrderItems
         foreach ($request->cart_items as $item) {
             OrderItems::create([
                 'order_id' => $order->id,
@@ -60,7 +57,6 @@ class OrderController extends Controller
 
         session()->forget('cart');
 
-        // Mengembalikan respons sukses atau bisa diarahkan ke halaman lain
         return response()->json([
             'message' => 'Order successfully created',
             'order_id' => $order->id,

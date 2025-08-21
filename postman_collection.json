@@ -1,0 +1,381 @@
+{
+	"info": {
+		"_postman_id": "midtrans-payment-integration",
+		"name": "Laravel Midtrans Payment Integration",
+		"description": "API collection for testing Midtrans Snap payment integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/register",
+							"host": ["{{base_url}}"],
+							"path": ["register"]
+						}
+					}
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.token) {",
+									"        pm.environment.set('auth_token', response.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/login",
+							"host": ["{{base_url}}"],
+							"path": ["login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Payment Configuration",
+			"item": [
+				{
+					"name": "Get Payment Config",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/config",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "config"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get Products",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/products",
+							"host": ["{{base_url}}"],
+							"path": ["api", "products"]
+						}
+					}
+				},
+				{
+					"name": "Get Product Detail",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/product/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "product", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Payment Operations",
+			"item": [
+				{
+					"name": "Create Payment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.order_id) {",
+									"        pm.environment.set('order_id', response.data.order_id);",
+									"        pm.environment.set('snap_token', response.data.snap_token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cart_items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2,\n            \"price\": 50000,\n            \"name\": \"Test Product\"\n        }\n    ],\n    \"requested_delivery_date\": \"2024-08-25\",\n    \"custom_order\": \"Please pack carefully\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments"]
+						}
+					}
+				},
+				{
+					"name": "Get Payment Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/{{order_id}}/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "{{order_id}}", "status"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/{{order_id}}/cancel",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "{{order_id}}", "cancel"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Webhook Testing",
+			"item": [
+				{
+					"name": "Midtrans Webhook - Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-signature-key",
+								"value": "{{webhook_signature}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\": \"{{order_id}}\",\n    \"status_code\": \"200\",\n    \"transaction_status\": \"settlement\",\n    \"gross_amount\": \"100000.00\",\n    \"transaction_id\": \"test-transaction-123\",\n    \"payment_type\": \"credit_card\",\n    \"fraud_status\": \"accept\",\n    \"transaction_time\": \"2024-08-21 10:30:00\",\n    \"currency\": \"IDR\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhooks/midtrans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "webhooks", "midtrans"]
+						}
+					}
+				},
+				{
+					"name": "Midtrans Webhook - Pending",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-signature-key",
+								"value": "{{webhook_signature}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\": \"{{order_id}}\",\n    \"status_code\": \"201\",\n    \"transaction_status\": \"pending\",\n    \"gross_amount\": \"100000.00\",\n    \"transaction_id\": \"test-transaction-456\",\n    \"payment_type\": \"bank_transfer\",\n    \"transaction_time\": \"2024-08-21 10:30:00\",\n    \"currency\": \"IDR\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhooks/midtrans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "webhooks", "midtrans"]
+						}
+					}
+				},
+				{
+					"name": "Midtrans Webhook - Failed",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "x-signature-key",
+								"value": "{{webhook_signature}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\": \"{{order_id}}\",\n    \"status_code\": \"400\",\n    \"transaction_status\": \"failure\",\n    \"gross_amount\": \"100000.00\",\n    \"transaction_id\": \"test-transaction-789\",\n    \"payment_type\": \"credit_card\",\n    \"fraud_status\": \"deny\",\n    \"transaction_time\": \"2024-08-21 10:30:00\",\n    \"currency\": \"IDR\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhooks/midtrans",
+							"host": ["{{base_url}}"],
+							"path": ["api", "webhooks", "midtrans"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Order Management",
+			"item": [
+				{
+					"name": "Get Order History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/order/history",
+							"host": ["{{base_url}}"],
+							"path": ["api", "order", "history"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-generate webhook signature for testing",
+					"if (pm.request.url.toString().includes('/webhooks/midtrans')) {",
+					"    const orderId = pm.environment.get('order_id') || 'ORDER-TEST-123';",
+					"    const statusCode = '200';",
+					"    const grossAmount = '100000.00';",
+					"    const serverKey = pm.environment.get('midtrans_server_key') || 'your-server-key';",
+					"    ",
+					"    const crypto = require('crypto-js');",
+					"    const signature = crypto.SHA512(orderId + statusCode + grossAmount + serverKey).toString();",
+					"    pm.environment.set('webhook_signature', signature);",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

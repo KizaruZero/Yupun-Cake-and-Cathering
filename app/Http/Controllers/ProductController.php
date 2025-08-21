@@ -35,14 +35,12 @@ class ProductController extends Controller
 
     public function addToCart(Request $request, $id)
     {
-        // Ambil produk berdasarkan ID
         $product = Products::find($id);
         $quantity = $request->quantity;
         $user = auth()->user();
 
 
 
-        // Jika produk tidak ditemukan
         if (!$product) {
             return redirect()->back()->with('error', 'Produk tidak ditemukan!');
         }
@@ -52,14 +50,11 @@ class ProductController extends Controller
         }
 
 
-        // Ambil cart dari session (jika belum ada, buat array kosong)
         $cart = session()->get('cart', []);
 
-        // Jika produk sudah ada di cart, tambahkan quantity
         if (isset($cart[$id])) {
             $cart[$id]['quantity'] += $quantity;
         } else {
-            // Jika produk belum ada di cart, tambahkan produk ke cart
             $cart[$id] = [
                 'product_id' => $product->id,
                 'name' => $product->name,
@@ -69,13 +64,11 @@ class ProductController extends Controller
             ];
         }
 
-        // Simpan kembali cart ke dalam session
         session()->put('cart', $cart);
 
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan ke keranjang!');
     }
 
-    // Menampilkan isi keranjang
     public function viewCart()
     {
         $cart = session()->get('cart', []);
@@ -84,7 +77,6 @@ class ProductController extends Controller
         ]);
     }
 
-    // Menghapus produk dari keranjang
     public function removeFromCart($id)
     {
         $cart = session()->get('cart');
@@ -97,7 +89,6 @@ class ProductController extends Controller
         return redirect()->back()->with('success', 'Produk berhasil dihapus dari keranjang!');
     }
 
-    // Mengupdate jumlah produk di keranjang
     public function updateCart(Request $request, $id)
     {
         $cart = session()->get('cart');
