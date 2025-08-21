@@ -16,7 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        //
+        // Register custom middleware aliases
+        $middleware->alias([
+            'verify.midtrans.signature' => \App\Http\Middleware\VerifyMidtransSignature::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

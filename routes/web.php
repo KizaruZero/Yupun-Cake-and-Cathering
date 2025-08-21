@@ -28,6 +28,10 @@ Route::get('/to-dashboard', function () {
     return redirect('/dashboard');
 })->name('to.dashboard');
 
+// Payment callback routes (for redirect flow)
+Route::get('/payment/finish', [App\Http\Controllers\PaymentController::class, 'paymentFinish'])->name('payment.finish');
+Route::get('/payment/unfinish', [App\Http\Controllers\PaymentController::class, 'paymentUnfinish'])->name('payment.unfinish');
+Route::get('/payment/error', [App\Http\Controllers\PaymentController::class, 'paymentError'])->name('payment.error');
 
 require __DIR__ . '/auth.php';
 require __DIR__ . '/api.php';
